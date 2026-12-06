@@ -1,6 +1,9 @@
 .build/
 .venv/
 __pycache__/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
 # left by a publish that was killed; they hold unlocked pages
 .docsite-publish-*/
 .docsite-plain-*/

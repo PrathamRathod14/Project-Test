@@ -6,6 +6,9 @@ each action.
 
 ## Current documentation
 
+- [Daymark task manager](topics/task-manager/task-manager.md): scope, decisions, implementation status and checks.
+- [Windows development](development/windows.md): install, migrate, run and verify the app.
+
 - [Starter topic record](topics/guide/guide.md): architecture, ownership and adoption acceptance.
 - [Visual guide source](topics/guide/index.md): the registered human-facing authoring example.
 - [Home source](topics/home/index.md): the optional project-owned landing page.

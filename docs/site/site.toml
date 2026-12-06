@@ -1,4 +1,4 @@
-title = "Project Test"
+title = "Daymark"
 gh_repo = "https://github.com/PrathamRathod14/Project-Test"
 gh_ref = "main"
 chapter_reader = true
@@ -32,3 +32,8 @@ file = "index.html"
 label = "Guide"
 file = "guide.html"
 group = "guide"
+
+[[nav]]
+label = "Daymark"
+file = "task-manager.html"
+group = "task-manager"
