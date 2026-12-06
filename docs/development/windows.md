@@ -39,16 +39,33 @@ Ctrl+C. No AI credential is needed.
 ## Check the application
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest backend/tests --basetemp .build/task-test-tmp
+$taskTestTmp = '.build/task-test-' + [guid]::NewGuid().ToString('N')
+.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider backend/tests --basetemp $taskTestTmp
 npm.cmd --prefix frontend run build
 ```
 
-For the milestone smoke check, start both servers with a fresh database,
-create a task with a title, description, and priority, and refresh. Stop
-and restart only the backend against the same database, then refresh again
-and check that all fields persist. The API test checks persistence by
-disposing and reopening the SQLite engine; the smoke check additionally
-covers the running process and browser.
+For a browser smoke check, migrate a fresh disposable database and start
+both servers. To check the built client rather than the dev server, run
+`npm.cmd --prefix frontend exec -- vite preview` after the build.
+
+1. Create Work and Personal categories. Add four tasks: an open high-priority
+   Work task, an open low-priority Work task, an open high-priority Personal
+   task, and a high-priority Work task to complete.
+2. Edit the first task's title and description, then rename Work to Project.
+   Select Project, High, and Open together. Only the edited task should match.
+   Complete it, switch to Completed, reopen it, and switch back to Open.
+3. Delete Project. Its tasks should remain and show Uncategorized; select the
+   Uncategorized filter to confirm. Clear the filters, dismiss the confirmation
+   for deleting the Personal task once, then delete it.
+4. Refresh, then restart only the backend against the same database and
+   refresh again. Check the edited fields, reopened and completed statuses,
+   surviving uncategorized tasks, remaining category and deleted task.
+5. Narrow the browser to 390 px and check that the page stays within the
+   viewport. Use Tab to reach the filters.
+
+The API tests also open a newly migrated database and check persistence by
+disposing and reopening the SQLite engine. Use a fresh pytest path for each
+run so pytest does not have to remove a previously used directory.
 
 ## Rebuild and review documentation
 

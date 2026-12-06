@@ -1,5 +1,5 @@
 +++
-title = "Daymark: from task form to local storage"
+title = "Daymark: manage and filter local tasks"
 toc = []
 components = ["toc", "nav", "filelinks"]
 page_css = ["build-sheet.css"]
@@ -7,9 +7,19 @@ page_css = ["build-sheet.css"]
 
 ## Capture a task without an account
 
-<p class="bs-lead">Daymark is a local task manager. The first milestone lets you add tasks and see them in a list.</p>
+<p class="bs-lead">Keep a local task list, group related tasks, and narrow the list to what you want to see.</p>
 
-Give a task a title, add context if you need it, and select Low, Medium or High priority. Medium is the default. The list shows the most recently added tasks first.
+Give a task a title, add context if you need it, and choose Low, Medium, or High priority. Medium is the default. Assign a category in the task form, or leave the task **Uncategorized**. The most recently added tasks appear first.
+
+| Control | What changes |
+|---|---|
+| **Edit** → **Save changes** | Update the task’s title, description, priority, or category. |
+| **Complete** or **Reopen** | Move the task between **Open** and **Completed**. |
+| **Add category** or **Rename** | Organize tasks. Renaming a category keeps its task assignments. |
+| **Delete** a category | Confirm to remove the category and keep its tasks as **Uncategorized**. |
+| **Delete** a task | Confirm to remove the task itself. |
+
+Use the **Status**, **Priority**, and **Category** filters together. For example, with **Open**, **High**, and a category selected, a task appears only if it matches all three. If you complete a task while filtering for **Open**, it leaves that view but is still saved. Use **Uncategorized** to find tasks whose category was deleted.
 
 To try it, follow the [PowerShell setup](docs.development.windows.md.html#install-and-migrate), then [start both services](docs.development.windows.md.html#run-locally). No AI key is required. The [scope record](docs.topics.task-manager.task-manager.md.html#scope-and-status) lists what the current interface supports.
 
@@ -28,17 +38,17 @@ To try it, follow the [PowerShell setup](docs.development.windows.md.html#instal
   <figcaption><strong>Figure 1.</strong> Task save path. Boxes name components; arrows show calls or writes in order. This source-authored diagram follows the <a href="docs.topics.task-manager.task-manager.md.html#architecture-decisions">architecture record</a>.</figcaption>
 </figure>
 
-In [Figure 1](#fig-daymark-flow), only FastAPI writes to the database. The browser adds the returned task to the list after the save succeeds. If the browser cannot confirm the save, the form keeps your input and offers to reload the list before you try again.
+In [Figure 1](#fig-daymark-flow), only FastAPI writes to the database. The browser updates the list after FastAPI saves the change. If the browser cannot confirm a form save, it keeps your input and offers to reload the list before you try again.
 
-A local SQLite file avoids operating a separate database service. An Alembic migration creates the schema before the app starts, so future upgrades can change that schema without starting over.
+A local SQLite file avoids operating a separate database service. The original Alembic migration already supports task status and categories, so Milestone 2 does not need a new migration. Filters only change which tasks the browser displays; they do not save anything.
 
-## Creation and listing are implemented; AI is planned
+<h2 id="creation-and-listing-are-implemented-ai-is-planned">Task changes survive a restart; AI is planned</h2>
 
-| Status | What it covers |
+<p class="bs-lead">Checks in the browser and at the API confirmed task and category changes against a local database.</p>
+
+| Check | What it confirmed |
 |---|---|
-| **Implemented** | Task creation and listing with title, description and priority. |
-| **Verified by the API check** | An empty list, rejection of a blank title and invalid priority, and exact retrieval after reopening a migrated database. |
-| **Verified in the browser** | A task's title, description and priority persisted through a reload and backend restart. |
-| **Planned** | Editing, deleting, completing and reopening tasks; managing categories and filters; requesting and applying AI suggestions. The AI provider is undecided. |
+| **API** | Task validation, edits, status changes, and category management. Removing a category left its tasks intact after reopening the database. |
+| **Browser** | Category, priority, and status filters narrowed the list together. Edits, status changes, and task and category deletions were still reflected after refresh and a backend restart. |
 
-See the [verification record](docs.topics.task-manager.task-manager.md.html#verification) for the checks actually run and what they establish. The database already has fields for categories and completion, but those fields do not make those features available in the app.
+See the [verification record](docs.topics.task-manager.task-manager.md.html#verification) for the checks and their scope. On-demand AI suggestions are [planned](docs.topics.task-manager.task-manager.md.html#next-milestones) but not available. No provider has been chosen.

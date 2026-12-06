@@ -2,6 +2,24 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-06 — Daymark Milestone 2
+
+Added task editing, completion, reopening and deletion; category
+management; and combined category, priority and status filters. Category
+deletion clears the category without removing its tasks, using the
+existing SQLite schema. The task update schema advertises nullable
+category assignment without advertising null for the other fields.
+Updated the [Daymark record](topics/task-manager/task-manager.md)
+and guide and routed remaining work to Milestones 3 and 4.
+
+The API integration tests, TypeScript/Vite build and disposable-database
+browser smoke check passed; see the [verification record](topics/task-manager/task-manager.md#verification).
+The documentation draft build, freshness, strict lint, reader preservation
+and browser review also passed, as did the isolated shared-kit regression
+suite on WSL, with one test skipped because the run used root.
+No performance effect was measured.
+The commit containing this entry identifies the landing.
+
 ## Milestone 1 verification cleanup
 
 The Windows sandbox initially denied direct termination of the Vite test
