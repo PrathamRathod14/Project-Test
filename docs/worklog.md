@@ -2,6 +2,21 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-06 — Daymark Milestone 3
+
+Added optional Gemini Flash-Lite suggestions with field disclosure,
+read-only preview, and explicit Apply for title, description, priority,
+and next steps. Alembic preserves existing tasks and defaults their
+checklists to empty. Core workflows do not require a key.
+
+The deterministic API checks, production build, no-key and mocked-Gemini
+browser checks, and documentation draft validation passed. Simulated AI
+verification passed; live Gemini connectivity remains unverified. See the
+[verification record](topics/task-manager/task-manager.md#milestone-3)
+for scope.
+No performance effect was measured. Commit identity will be assigned
+by the landing commit.
+
 ## 2026-12-06 — Daymark Milestone 2
 
 Added task editing, completion, reopening and deletion; category

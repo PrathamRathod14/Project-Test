@@ -64,6 +64,17 @@ button:disabled { opacity: .6; cursor: default; }
 .panel [role="alert"] button, .empty button, .feedback button { margin-top: 10px; }
 :focus-visible { outline: 3px solid #34845a; outline-offset: 3px; }
 .error { color: #962e2e; }
+.suggestion { margin-top: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; overflow-wrap: anywhere; }
+.suggestion h3, .suggestion p, .suggestion-option { margin-bottom: 8px; }
+.suggestion-option { display: flex; align-items: center; gap: .55rem; }
+.suggestion-option input { width: auto; accent-color: var(--accent); }
+.suggestion a { color: var(--accent); }
+.suggestion dt { font-weight: 650; }
+.suggestion dd { margin: 0 0 8px; white-space: pre-wrap; }
+.suggested-priority { text-transform: capitalize; }
+.next-steps { margin-top: 6px; }
+.next-steps li { padding: 2px 0; border: 0; display: flex; gap: .4rem; }
+.next-steps li::before { content: ''; width: .65rem; height: .65rem; border: 1px solid var(--muted); border-radius: 2px; margin-top: .42em; flex: none; }
 @media (max-width: 720px) {
   .board { grid-template-columns: minmax(0, 1fr); }
   .top-inner, main { width: calc(100% - 32px); }

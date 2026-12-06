@@ -21,8 +21,9 @@ priority and status: a task must match every selected filter. Completing
 or reopening a task immediately changes whether it matches the status
 filter; deleting the selected category resets that filter to All categories.
 
-The project owner approved this scope on 2026-12-06. AI is not implemented; see
-[remaining work](../../open/OPEN.md).
+The project owner approved this scope on 2026-12-06. Milestone 2 landed in
+`2546b96`. Milestone 3 adds optional Gemini suggestions; see
+[AI suggestions](#ai-suggestions) and [remaining work](../../open/OPEN.md).
 
 ## Architecture decisions
 
@@ -44,14 +45,45 @@ a filter does not write to the database or require a new request.
 | API | Contract |
 |---|---|
 | `GET /api/tasks`, `POST /api/tasks` | List tasks or create one; `category_id` is optional and nullable. |
-| `PATCH /api/tasks/{task_id}` | Update supplied fields, including `completed`; omitted fields stay unchanged. Only `category_id` accepts null, which clears the category. |
+| `PATCH /api/tasks/{task_id}` | Update supplied fields, including `completed` and `next_steps`; omitted fields stay unchanged. Only `category_id` accepts null, which clears the category. |
 | `DELETE /api/tasks/{task_id}` | Delete the task. |
 | `GET /api/categories`, `POST /api/categories` | List categories or create one with a unique, trimmed name. |
 | `PATCH /api/categories/{category_id}`, `DELETE /api/categories/{category_id}` | Rename the category or delete it without deleting its tasks. |
+| `GET /api/suggestions/availability` | Report whether the server has a Gemini key; never disclose the key or call Google. |
+| `POST /api/suggestions` | Require `application/json` and explicit confirmation. Accept only title, priority, and optional description as task data. Return a validated suggestion without touching SQLite. |
 
 Unrecognized task or category IDs return 404, and duplicate category names
-return 409. No new migration is needed: the original schema already has a
-completion flag and a nullable category foreign key with `ON DELETE SET NULL`.
+return 409. Milestone 2 reused the original completion flag and category
+foreign key with `ON DELETE SET NULL`. Milestone 3's migration `0002` adds
+`next_steps` as a JSON list defaulting to empty, including for existing rows.
+
+## AI suggestions
+
+When the server is configured, a saved task offers **Suggest improvements**.
+The disclosure names Google Gemini and states that title and priority will be
+sent. **Include description** is off by default; the description is sent only
+when selected. **Generate suggestion** sends the request; opening or canceling
+the disclosure does not. No identifier, category, completion status, or
+existing checklist is sent. The [provider decision](#milestone-3-provider-decision)
+explains the model and free tier; [Windows development](../../development/windows.md)
+owns setup.
+
+The preview shows the suggested title, description, priority, and checklist
+without changing the task. **Discard** leaves it unchanged. **Apply suggestion**
+replaces all four fields in one task update, including the description even
+when the original was not shared. It keeps category and completion status.
+Saved next steps are displayed with the task; they do not have separate
+completion tracking. Removing a key hides the suggestion action on restart
+without affecting tasks, categories, or stored checklists.
+
+The suggestion route requires explicit JSON, which keeps ordinary cross-origin
+browser form submissions from spending the server's Gemini quota. FastAPI
+calls Gemini without tools or a fallback provider and checks the structured
+result before returning it: nonblank title and description, a
+valid priority, and one to six nonblank steps. Length limits are 160, 4,000,
+and 240 characters for a title, description, and each step, respectively.
+Timeout, quota, denied access, incomplete output and schema errors return
+safe messages; provider response bodies and credentials are not forwarded.
 
 ## Verification
 
@@ -99,6 +131,37 @@ API rejected. The patch body now uses optional keys with only
 `category_id` nullable. The API tests passed again with an assertion on
 the advertised schema, and the production build and full browser smoke
 procedure passed again with Playwright 1.64.1 / Chromium 156.
+
+### Milestone 3
+
+On 2026-12-06, the Milestone 3 working tree based on `2546b96` passed
+17 pytest cases on Windows with Python 3.12.10 and pytest 8.4.1. Use the
+[application check commands](../../development/windows.md#check-the-application).
+The known Starlette/AnyIO deprecation warning remains. The ordinary task
+and category integration checks still passed. New coverage includes an
+upgrade and downgrade with a populated database, no network request when the
+key, JSON media type, or confirmation is missing, the exact outbound fields
+with and without the description, quota and denial, timeouts, refused or truncated output,
+schema validation, unchanged storage before Apply, and all four saved
+fields after reopening SQLite. Gemini HTTP was faked with HTTPX
+`MockTransport`; no credential or billable request was used.
+
+The TypeScript/Vite production build passed (Node.js 24.15.0, npm 11.12.1,
+Vite 7.3.8). Playwright 1.62.1 / Chromium 151 loaded Vite preview and
+Uvicorn with an Alembic-migrated disposable database and no key. The
+no-key app created a category and a task, and maintained completion
+and filtering. With only suggestion endpoints intercepted, the browser
+confirmed that opening and closing the disclosure sent nothing, the
+description was opt-in, preview and discard left the task unchanged, a
+quota error left editing available, and explicit Apply saved all four
+fields through the real PATCH route. The checklist remained visible
+after a reload against the real no-key endpoint. The 390 px app view did
+not overflow and Chromium logged no page errors.
+
+Simulated AI verification passed. Live Gemini connectivity remains
+unverified: no authenticated request was run because no key was configured.
+Account quota, billing eligibility, live provider behavior, and model
+quality are unverified. No performance effect was measured.
 
 ## Documentation kit evaluation
 
@@ -153,14 +216,75 @@ JavaScript and browser suites passed, including its own site, reader
 helpers and page-lock fixture. The starter and kit-site builds and lints
 also passed.
 
+For Milestone 3, at the same kit pin `9d96e0c`, the full draft build,
+freshness check, strict lint (zero warnings, with three KaTeX formulas
+compiled), and reader preservation checks passed on Windows in UTF-8 mode.
+Use [Build and review](../../PROJECT_CONTEXT.md#build-and-review) with
+`--draft` and also run `docsite.py build --project . --draft --check-reader`.
+The shared engine was unchanged; its WSL suite result above is historical,
+not a Milestone 3 rerun.
+
+Playwright 1.62.1 / Chromium 151 reviewed the locally served draft guide:
+all four chapters and the save-path figure remained reachable, with equal
+paired columns and a pinned AI chapter at 1600 px, keyboard focus visible,
+and zero reader transition under reduced motion. At 390 px no chapter made
+the viewport overflow. Print and no-JavaScript views retained all four
+headings and the figure. By-eye review covered the wide AI chapter,
+its paired views with the save-path and restart chapters, the full guide,
+and whole narrow chapters. The AI steps, tables, links and save flow
+remained readable. This browser review used the draft; no publication
+check was run.
+
 ## Next milestones
 
-- Milestone 3: select the AI provider and model. Send only the selected
-  task fields needed for an on-demand suggestion, with first-use disclosure.
-  Preview structured suggestions without writes; explicitly applying one
-  uses the task update route. Keep the provider key server-side and core
-  task management usable without AI.
-  Do not start this milestone without project-owner approval.
+- Milestone 3: an authenticated smoke check for the [Gemini integration](#ai-suggestions)
+  remains optional when an eligible key is available.
 - Milestone 4: repeat fresh setup, validate the complete workflow and
   review how the kit helped or hindered reproducibility and documentation
-  upkeep. Publication is not part of this assignment.
+  upkeep. Start only with project-owner approval. Publication is out of scope.
+
+### Milestone 3 provider decision
+
+On 2026-12-06, the project owner approved Google Gemini Flash-Lite, using a
+currently available stable model with structured output and the free tier if
+available. Use [`gemini-3.5-flash-lite`](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite),
+the newer stable successor to the initially shortlisted 3.1 model. Google
+lists [no shutdown date](https://aistudio.google.com/docs/deprecations) for it
+and offers free standard text input and output on eligible projects. Paid
+standard rates are $0.30 input and $2.50 output per 1M tokens; the project
+attached to the key determines tier, quota, and billing, not the application.
+Google's [data-use terms](https://aistudio.google.com/docs/terms) vary by region
+and billing status. This decision uses the provider's published catalog,
+not an authenticated probe of the owner's quota or account.
+
+The owner's accepted output is a title, description, priority, and checklist
+of next steps. The implemented behavior and data boundary are described in
+[AI suggestions](#ai-suggestions). Server credentials stay in
+`GEMINI_API_KEY`; no fallback provider is configured.
+
+#### Historical provider comparison
+
+On 2026-12-06, the project owner requested a provider comparison and asked
+that live integration wait for their selection. The shortlist uses official provider
+documentation, not live calls or a model-quality benchmark.
+
+| Candidate | USD per 1M input / output tokens | Estimated USD per 1,000 suggestions | Integration and trade-offs |
+|---|---:|---:|---|
+| [OpenAI GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) (`gpt-6-luna`) | $0.10 / $0.50 | $0.15 | Low: Responses API with structured output and no reasoning for this short rewrite. No free API tier for this model. Use `store: false` to disable response storage; [standard abuse-monitoring retention](https://developers.openai.com/api/docs/guides/your-data#data-retention-controls-for-abuse-monitoring) still applies. |
+| [Anthropic Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) (`claude-haiku-5-5`) | $0.10 / $0.50 | $0.15 | Low: Messages API with [structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). Handle refusal and token-limit stop reasons; the short-prompt rates shown match Luna. [Anthropic's API retention policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) applies. |
+| [Google Gemini 3.1 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) (`gemini-3.1-flash-lite`) | $0.25 / $1.50 paid | $0.43 | Low to moderate: `generateContent` with a supported JSON Schema subset; handle blocked or missing candidates and confirm billing setup. Google offers a limited free tier, but [data-use terms](https://aistudio.google.com/docs/terms) vary by region and billing status. Prefer the [paid tier](https://ai.google.dev/gemini-api/docs/pricing) for real task text. |
+
+Cost illustration: 1,000 independent suggestions at 500 billed input and 200
+billed output tokens each use 0.5M input and 0.2M output tokens. Multiply each
+total by the standard uncached short-prompt rate and round to the nearest
+cent. The figures exclude retries, taxes and optional services; they are
+arithmetic from list prices, not measured usage or a spending cap.
+
+The initial recommendation was **OpenAI GPT-6 Luna** for the focused rewrite and direct
+structured-output API. Its strongest drawback is that it still sends selected
+task text to a remote service, and disabling response storage is not zero
+retention. Claude is an equally priced alternative, especially if the owner
+already uses Anthropic. No Daymark-specific quality or latency comparison
+has established a winner. The project owner selected Gemini instead and
+expanded the initial title-and-description proposal to include priority
+and next steps. No code, provider call, or app check was part of the shortlist.

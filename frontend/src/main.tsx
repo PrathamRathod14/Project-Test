@@ -10,7 +10,8 @@ type TaskFields = {
   priority: Priority;
   category_id: number | null;
 };
-type Task = TaskFields & { id: number; completed: boolean };
+type Task = TaskFields & { id: number; completed: boolean; next_steps: string[] };
+type Suggestion = Pick<Task, 'title' | 'description' | 'priority' | 'next_steps'>;
 type Category = { id: number; name: string };
 type TaskStatus = 'all' | 'open' | 'completed';
 
@@ -31,6 +32,80 @@ async function request<T>(path: string, method = 'GET', body?: object): Promise<
 
 function CategoryOptions({ categories }: { categories: Category[] }) {
   return <>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</>;
+}
+
+function NextSteps({ steps }: { steps: string[] }) {
+  return <ul className="next-steps" aria-label="Next steps">
+    {steps.map((step, index) => <li key={index}>{step}</li>)}
+  </ul>;
+}
+
+function SuggestionPanel({ task, disabled, close, apply }: {
+  task: Task;
+  disabled: boolean;
+  close: () => void;
+  apply: (suggestion: Suggestion) => Promise<boolean>;
+}) {
+  const [includeDescription, setIncludeDescription] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [preview, setPreview] = useState<Suggestion>();
+  const [error, setError] = useState('');
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => { heading.current?.focus(); }, [preview]);
+
+  async function generate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError('');
+    try {
+      setPreview(await request<Suggestion>('suggestions', 'POST', {
+        title: task.title,
+        priority: task.priority,
+        ...(includeDescription ? { description: task.description } : {}),
+        confirmed: true,
+      }));
+    } catch (problem) {
+      setError((problem as Error).message);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return <section className="suggestion" aria-labelledby="suggestion-title">
+    <h3 id="suggestion-title" ref={heading} tabIndex={-1}>{preview ? 'Suggestion preview' : 'Get an AI suggestion'}</h3>
+    {preview
+      ? <>
+          <dl>
+            <dt>Title</dt><dd>{preview.title}</dd>
+            <dt>Description</dt><dd>{preview.description}</dd>
+            <dt>Priority</dt><dd className="suggested-priority">{preview.priority}</dd>
+            <dt>Next steps</dt><dd><NextSteps steps={preview.next_steps} /></dd>
+          </dl>
+          <p>Apply replaces this task’s title, description, priority, and next steps.</p>
+          <div className="actions">
+            <button type="button" disabled={disabled} onClick={async () => {
+              if (await apply(preview)) close();
+            }}>Apply suggestion</button>
+            <button type="button" className="secondary" disabled={disabled} onClick={close}>Discard</button>
+          </div>
+        </>
+      : <form onSubmit={generate}>
+          <p>Generating sends this task’s title and priority to Google Gemini. Its description is only sent if you include it.</p>
+          <p>Google may use free-tier inputs to improve its products, depending on your <a href="https://aistudio.google.com/docs/terms">region and project terms</a>.</p>
+          {task.description && <label className="suggestion-option">
+            <input type="checkbox" checked={includeDescription} disabled={disabled || pending}
+              onChange={event => setIncludeDescription(event.target.checked)} />
+            Include description
+          </label>}
+          {pending && <p role="status">Generating suggestion…</p>}
+          {error && <p className="error" role="alert">{error}</p>}
+          <div className="actions">
+            <button type="submit" disabled={disabled || pending}>Generate suggestion</button>
+            <button type="button" className="secondary" onClick={close}>Cancel</button>
+          </div>
+        </form>}
+  </section>;
 }
 
 function TaskEditor({ task, categories, disabled, save, cancel }: {
@@ -165,6 +240,8 @@ function App() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [priorityFilter, setPriorityFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState<TaskStatus>('all');
+  const [suggestionsEnabled, setSuggestionsEnabled] = useState(false);
+  const [suggestingId, setSuggestingId] = useState<number>();
 
   async function loadTasks() {
     setLoadState('loading');
@@ -186,6 +263,11 @@ function App() {
   }
 
   useEffect(() => { void loadTasks(); }, []);
+  useEffect(() => {
+    request<{ enabled: boolean }>('suggestions/availability')
+      .then(({ enabled }) => setSuggestionsEnabled(enabled))
+      .catch(() => setSuggestionsEnabled(false));
+  }, []);
 
   async function change(action: () => Promise<void>, success: string) {
     setSaving(true);
@@ -282,12 +364,16 @@ function App() {
                         <h3>{task.title}</h3>
                         {task.description && <p>{task.description}</p>}
                         <p className="task-meta">{task.completed ? 'Completed' : 'Open'} · {categoriesById.get(task.category_id ?? 0) ?? 'Uncategorized'}</p>
+                        {task.next_steps.length > 0 && <NextSteps steps={task.next_steps} />}
                       </div>
                       <span className={'priority ' + task.priority}>{task.priority}</span>
                     </div>
                     <div className="actions">
                       <button type="button" className="secondary" disabled={disabled || editingId === task.id}
-                        aria-label={'Edit task: ' + task.title} onClick={() => setEditingId(task.id)}>Edit</button>
+                        aria-label={'Edit task: ' + task.title} onClick={() => {
+                          if (suggestingId === task.id) setSuggestingId(undefined);
+                          setEditingId(task.id);
+                        }}>Edit</button>
                       <button type="button" className="secondary" disabled={disabled}
                         aria-label={(task.completed ? 'Reopen task: ' : 'Complete task: ') + task.title}
                         onClick={() => change(async () => {
@@ -300,9 +386,22 @@ function App() {
                             await request('tasks/' + task.id, 'DELETE');
                             setTasks(current => current.filter(item => item.id !== task.id));
                             setEditingId(current => current === task.id ? undefined : current);
+                            setSuggestingId(current => current === task.id ? undefined : current);
                           }, 'Task deleted.');
                         }}>Delete</button>
+                      {suggestionsEnabled && <button type="button" className="secondary"
+                        disabled={disabled || editingId === task.id} aria-expanded={suggestingId === task.id}
+                        aria-label={'Suggest improvements: ' + task.title}
+                        onClick={() => setSuggestingId(current => current === task.id ? undefined : task.id)}>
+                        Suggest improvements
+                      </button>}
                     </div>
+                    {suggestionsEnabled && suggestingId === task.id && <SuggestionPanel
+                      key={JSON.stringify([task.title, task.description, task.priority, task.next_steps])}
+                      task={task} disabled={disabled} close={() => setSuggestingId(undefined)}
+                      apply={suggestion => change(async () => {
+                        replaceTask(await request<Task>('tasks/' + task.id, 'PATCH', suggestion));
+                      }, 'Suggestion applied.')} />}
                   </li>)}</ul>}
             </>}
           </section>

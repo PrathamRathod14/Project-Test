@@ -23,6 +23,16 @@ Use the **Status**, **Priority**, and **Category** filters together. For example
 
 To try it, follow the [PowerShell setup](docs.development.windows.md.html#install-and-migrate), then [start both services](docs.development.windows.md.html#run-locally). No AI key is required. The [scope record](docs.topics.task-manager.task-manager.md.html#scope-and-status) lists what the current interface supports.
 
+## Preview AI suggestions before saving
+
+<p class="bs-lead">Get a clearer title, description, priority, and checklist for one saved task. The task changes only when you apply the suggestion.</p>
+
+1. On a saved task, choose **Suggest improvements**. Review what will be sent to Google Gemini: the task’s title and priority, and its description only if you select **Include description**. The app does not send its category, completion status, existing checklist, or any other task.
+2. Choose **Generate suggestion**. The result is a preview, not a save. If Gemini cannot return a valid result, you can still manage the task yourself.
+3. Choose **Discard** to keep the task as it is, or **Apply suggestion** to replace the four previewed fields. Applying replaces the description even if you didn’t share the original. The task keeps its category and status; its saved next steps appear beneath it.
+
+Without a Gemini key, the suggestion action is hidden. You can still manage tasks and categories, and previously saved next steps remain visible. See [optional setup](docs.development.windows.md.html#configure-gemini-optional) and [what Daymark sends](docs.topics.task-manager.task-manager.md.html#ai-suggestions).
+
 ## A task reaches the list after it is saved
 
 <p class="bs-lead">The browser collects the input; the API owns validation and writes; the database keeps the result.</p>
@@ -40,9 +50,9 @@ To try it, follow the [PowerShell setup](docs.development.windows.md.html#instal
 
 In [Figure 1](#fig-daymark-flow), only FastAPI writes to the database. The browser updates the list after FastAPI saves the change. If the browser cannot confirm a form save, it keeps your input and offers to reload the list before you try again.
 
-A local SQLite file avoids operating a separate database service. The original Alembic migration already supports task status and categories, so Milestone 2 does not need a new migration. Filters only change which tasks the browser displays; they do not save anything.
+A local SQLite file avoids operating a separate database service. Task status, categories, and saved next steps stay in that file. Filters only change which tasks the browser displays; they do not save anything. For an AI suggestion, **Apply suggestion** follows the same save path as a manual edit.
 
-<h2 id="creation-and-listing-are-implemented-ai-is-planned">Task changes survive a restart; AI is planned</h2>
+<h2 id="creation-and-listing-are-implemented-ai-is-planned">Task changes survive a restart</h2>
 
 <p class="bs-lead">Checks in the browser and at the API confirmed task and category changes against a local database.</p>
 
@@ -51,4 +61,4 @@ A local SQLite file avoids operating a separate database service. The original A
 | **API** | Task validation, edits, status changes, and category management. Removing a category left its tasks intact after reopening the database. |
 | **Browser** | Category, priority, and status filters narrowed the list together. Edits, status changes, and task and category deletions were still reflected after refresh and a backend restart. |
 
-See the [verification record](docs.topics.task-manager.task-manager.md.html#verification) for the checks and their scope. On-demand AI suggestions are [planned](docs.topics.task-manager.task-manager.md.html#next-milestones) but not available. No provider has been chosen.
+Simulated AI checks passed; live Gemini connectivity has not been verified. See the [verification record](docs.topics.task-manager.task-manager.md.html#milestone-3) for what was tested.

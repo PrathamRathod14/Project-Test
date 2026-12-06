@@ -36,6 +36,29 @@ npm.cmd --prefix frontend run dev
 Open [Daymark on loopback](http://127.0.0.1:5173). Stop each process with
 Ctrl+C. No AI credential is needed.
 
+## Configure Gemini (optional)
+
+In the backend PowerShell terminal, set `GEMINI_API_KEY` before starting
+Uvicorn. For free quota where eligible, use a key from your [Google AI
+Studio](https://aistudio.google.com/apikey) project on the free tier. The
+Google project determines quota and billing; Daymark cannot force free
+pricing for a paid project's key.
+
+```powershell
+# Prompts without echoing the key or putting it in your command history.
+$env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new(
+    '', (Read-Host 'Gemini API key' -AsSecureString)
+).Password
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Do not put the key in frontend settings, files, or Git. To turn suggestions
+off, stop Uvicorn, run `Remove-Item Env:GEMINI_API_KEY -ErrorAction
+SilentlyContinue`, and restart it. All task and category controls remain
+available. For an existing installation, run `alembic upgrade head` using
+the interpreter and config in [Install and migrate](#install-and-migrate)
+before restarting on this release.
+
 ## Check the application
 
 ```powershell
@@ -46,7 +69,7 @@ npm.cmd --prefix frontend run build
 
 For a browser smoke check, migrate a fresh disposable database and start
 both servers. To check the built client rather than the dev server, run
-`npm.cmd --prefix frontend exec -- vite preview` after the build.
+`npm.cmd exec -- vite preview` from the `frontend` directory after the build.
 
 1. Create Work and Personal categories. Add four tasks: an open high-priority
    Work task, an open low-priority Work task, an open high-priority Personal
@@ -66,6 +89,15 @@ both servers. To check the built client rather than the dev server, run
 The API tests also open a newly migrated database and check persistence by
 disposing and reopening the SQLite engine. Use a fresh pytest path for each
 run so pytest does not have to remove a previously used directory.
+
+The suggestion API tests use a deterministic fake Gemini transport, not a
+key or external service. For an optional live smoke check, use a disposable
+database, an eligible Gemini project, and a synthetic task. Open **Suggest
+improvements**, verify the disclosure and optional description, then
+generate a preview. Discard once and confirm nothing changed. Generate
+again, apply explicitly, and refresh to confirm all four fields persisted.
+Restart without a key and confirm normal editing, completion, filtering
+and category management still work.
 
 ## Rebuild and review documentation
 

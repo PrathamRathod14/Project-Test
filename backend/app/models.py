@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, String, Text
+from sqlalchemy import JSON, ForeignKey, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -22,3 +22,4 @@ class Task(Base):
     priority: Mapped[str] = mapped_column(String(6))
     completed: Mapped[bool] = mapped_column(default=False)
     category_id: Mapped[int | None] = mapped_column(ForeignKey("categories.id", ondelete="SET NULL"))
+    next_steps: Mapped[list[str]] = mapped_column(JSON, server_default="[]")

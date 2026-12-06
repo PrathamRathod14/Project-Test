@@ -1,4 +1,4 @@
-from typing import Annotated, Literal, TypedDict
+from typing import Annotated, TypedDict
 
 from fastapi import Depends, FastAPI, HTTPException, Response, status
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
@@ -8,10 +8,9 @@ from sqlalchemy.orm import Session
 
 from .database import make_engine
 from .models import Category, Task
+from .suggestions import suggestion_routes
+from .task_fields import Description, NextSteps, Priority, Title
 
-Priority = Literal["low", "medium", "high"]
-Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
-Description = Annotated[str, StringConstraints(max_length=4000)]
 CategoryId = Annotated[int, Field(gt=0)]
 
 
@@ -28,6 +27,7 @@ class TaskUpdate(TypedDict, total=False):
     priority: Priority
     completed: bool
     category_id: CategoryId | None
+    next_steps: NextSteps
 
 
 class CategoryName(BaseModel):
@@ -45,6 +45,7 @@ class TaskView(NewTask):
 
     id: int
     completed: bool
+    next_steps: NextSteps
 
 
 def require_category(session: Session, category_id: int) -> Category:
@@ -73,6 +74,7 @@ def create_app(engine=None):
     if engine is None:
         engine = make_engine()
     app = FastAPI(title="Daymark")
+    app.include_router(suggestion_routes())
 
     def get_session():
         with Session(engine) as session:

@@ -66,8 +66,8 @@ applicable JavaScript checks, not ordinary content builds.
 
 The source links use the repository's configured origin and `main` ref;
 locally committed changes do not appear in those links until pushed. No hosting target,
-release tag or published URL has been selected. The AI provider is
-intentionally undecided until Milestone 3.
+release tag or published URL has been selected. The AI provider decision
+is recorded in [Daymark](topics/task-manager/task-manager.md#milestone-3-provider-decision).
 
 ## Documentation index
 
