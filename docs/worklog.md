@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 — Interactive Daymark architecture walkthrough
+
+Added four interactive figures and three slide faces to the Daymark guide
+to exercise the pinned kit's panel switcher, paired reader and Presentation
+view. The [request boundaries](topics/task-manager/task-manager.md#request-boundaries-used-in-the-visual-walkthrough)
+describe where the existing application reads, writes or calls Gemini.
+See the [documentation verification](topics/task-manager/task-manager.md#interactive-architecture-walkthrough)
+for the checks and their scope. No application behavior or kit code changed.
+
 ## 2026-12-06 — Daymark Milestone 3
 
 Added optional Gemini Flash-Lite suggestions with field disclosure,

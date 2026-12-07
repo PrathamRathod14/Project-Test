@@ -85,6 +85,22 @@ and 240 characters for a title, description, and each step, respectively.
 Timeout, quota, denied access, incomplete output and schema errors return
 safe messages; provider response bodies and credentials are not forwarded.
 
+## Request boundaries used in the visual walkthrough
+
+- **Load:** React requests tasks and categories through the same-origin
+  `/api` path. In local development and preview, Vite forwards that path
+  to FastAPI. FastAPI reads SQLite through SQLAlchemy; Gemini is not involved.
+- **Create:** React sends `POST /api/tasks`. FastAPI validates the payload,
+  adds the task and commits it before returning the saved representation.
+  React adds the returned task to the list. Refresh loads it again from
+  SQLite; restarting FastAPI against the same database does not erase it.
+- **Generate:** React sends `POST /api/suggestions` only after confirmation.
+  FastAPI sends the permitted fields to Gemini, validates the response and
+  returns a preview. This route does not write SQLite.
+- **Apply:** React sends `PATCH /api/tasks/{task_id}` with the previewed
+  fields. FastAPI commits the update to SQLite and returns the saved task;
+  applying does not call Gemini again. Discard does not save anything.
+
 ## Verification
 
 Run the commands in [Windows development](../../development/windows.md).
@@ -234,6 +250,21 @@ its paired views with the save-path and restart chapters, the full guide,
 and whole narrow chapters. The AI steps, tables, links and save flow
 remained readable. This browser review used the draft; no publication
 check was run.
+
+### Interactive architecture walkthrough
+
+The [Daymark guide](index.md) uses the kit's native panel switcher for local
+versus optional AI architecture, create versus reload, Generate versus Apply,
+and read/preview/save request paths. Three chapter faces also extract to a
+local deck with `docsite.py slides --project . --select task-manager --out
+daymark-architecture`. The deck is generated output, not a second source.
+
+At kit pin `9d96e0c`, Chromium checked the panels at desktop and phone
+widths: keyboard switching, direct links, print panel restoration and
+no-JavaScript reading. The shared reader checks exercised paired pinning and
+history; a desktop pass exercised in-page presentation and the extracted
+deck. These were documentation checks, not a rerun of the application tests
+or a live Gemini check. No publication was tested.
 
 ## Next milestones
 
