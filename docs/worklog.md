@@ -2,6 +2,18 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 — Mock suggestion qualification and capability map
+
+Qualified Daymark's mocked suggestion API at `2f01e55` with the existing
+consent, preview, and Apply persistence test: one case passed. The separate
+disposable capability-map check detected a stale importer row, then passed
+after regeneration. The [experiment record](../experiments/mock-suggestion-qualification/mock-suggestion-qualification.md)
+holds the protocol, retained transcripts, and limitations. No application
+behavior or kit code changed. Live Gemini and performance were not tested.
+Documentation draft build, freshness, strict lint (zero warnings), and
+reader preservation passed. The commit containing this entry identifies
+the landing.
+
 ## 2026-12-07 — Interactive Daymark architecture walkthrough
 
 Added four interactive figures and three slide faces to the Daymark guide

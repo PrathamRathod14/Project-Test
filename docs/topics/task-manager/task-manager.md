@@ -179,6 +179,10 @@ unverified: no authenticated request was run because no key was configured.
 Account quota, billing eligibility, live provider behavior, and model
 quality are unverified. No performance effect was measured.
 
+The [mocked suggestion qualification](../../../experiments/mock-suggestion-qualification/mock-suggestion-qualification.md) passed the focused consent, preview, and persistence check at revision
+`2f01e55`. The record retains the evidence and separately documents how the
+capability-map checker caught a stale importer row in a disposable fixture.
+
 ## Documentation kit evaluation
 
 The project record owns architecture and evidence; the rendered guide links

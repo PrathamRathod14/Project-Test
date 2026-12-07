@@ -1,0 +1,15 @@
+Python: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+Checker: capability_map.check(root), the focused checker used by lint
+Command: <project-root>\.build\docs-env\Scripts\python.exe -B <project-root>\.docs-kit\docsite.py capability-map --project <fixture-root>
+capability map: 1 row(s) of Imported by rewritten
+Generated row: | Format a check result | [format_result.py](../tools/format_result.py) | exists | `experiments/first/` |
+Initial check: errors=0, warnings=0
+Added and staged experiments/second/run.py in the disposable fixture; map not regenerated
+Stale check (expected rejection): errors=1, warnings=0
+docs/CAPABILITY_MAP.md:5: Imported by is out of date for 'Format a check result'; run `docsite.py capability-map --project .` (expected: `experiments/first/`, `experiments/second/`)
+Command: <project-root>\.build\docs-env\Scripts\python.exe -B <project-root>\.docs-kit\docsite.py capability-map --project <fixture-root>
+capability map: 1 row(s) of Imported by rewritten
+Generated row: | Format a check result | [format_result.py](../tools/format_result.py) | exists | `experiments/first/`, `experiments/second/` |
+Regenerated check: errors=0, warnings=0
+Fixture removed: True
+Demo exit: 0
