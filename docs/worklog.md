@@ -2,6 +2,18 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07 — Qualification reproduction and handoff
+
+Reproduced the mocked suggestion qualification at `2f01e55` with the
+unchanged acceptance criteria and existing Windows environment: one case
+passed with the same Starlette/AnyIO warning. The [reproduction record](../experiments/mock-suggestion-qualification/reproduction.md)
+compares both attempts and links the separate transcript. Verified cleanup
+of the disposable database and worktree, then closed the handoff. No
+application or kit code changed; no live provider or performance check ran.
+The documentation draft build, freshness check, strict lint, and reader
+preservation check passed. The commit containing this entry identifies the
+landing.
+
 ## 2026-12-07 — Mock suggestion qualification and capability map
 
 Qualified Daymark's mocked suggestion API at `2f01e55` with the existing

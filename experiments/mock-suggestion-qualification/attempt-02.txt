@@ -1,0 +1,27 @@
+Source HEAD: 2f01e556882e3d06186d435565bf84055343e36b; checkout clean: True
+160000 commit 9d96e0cacb0f31d8ff50535a02da78dd60bf6af3	.docs-kit
+UTC start: 2026-12-07T10:30:31.356583+00:00
+Command: <existing-env>/Scripts/python.exe -B -m pytest -p no:cacheprovider backend/tests/test_tasks.py::test_suggestion_confirmation_allowlist_preview_and_apply --basetemp <fresh-basetemp>
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.1, pluggy-1.7.0
+rootdir: <pinned-root>
+plugins: anyio-4.16.0
+collected 1 item
+
+backend\tests\test_tasks.py .                                            [100%]
+
+============================== warnings summary ===============================
+..\..\..\.venv\Lib\site-packages\starlette\testclient.py:37
+  <existing-env>\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 1 passed, 1 warning in 2.08s =========================
+Exit: 0; elapsed seconds: 3.660816; child exited: True
+Source checkout still clean: True
+OS: Microsoft Windows NT 10.0.26200.0
+Existing app venv: Python 3.12.10 (tags/v3.12.10:0cc8128, Apr 8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+SQLite: 3.49.1
+Package versions: pytest 8.4.1, FastAPI 0.115.14, Starlette 0.46.2, AnyIO 4.16.0, HTTPX 0.28.1, SQLAlchemy 2.0.41, Alembic 1.16.2, Pydantic 2.14.4, pluggy 1.7.0.
+Invocation limit: 180 s. Pytest subprocess returned normally; no retry.
+Cleanup: detached worktree removed and its registration absent; disposable SQLite and pytest base removed; scratch run root absent.

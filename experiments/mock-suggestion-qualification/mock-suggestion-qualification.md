@@ -76,3 +76,8 @@ warnings, and cleanup outcomes are unchanged.
 The test checks behavior; the kit makes the question, frozen decision bar,
 evidence, source identity and scope reusable. The generated map separately
 detects drift between a tooling inventory and actual Python imports.
+
+## Handoff reproduction
+
+The [separate reproduction record](reproduction.md) compares the original
+result with attempt 2 and links its own retained transcript.
