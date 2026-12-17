@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-17 — Simplify the progress page
+
+Rewrote the supervisor-facing page in plain first-person language and removed
+framework, API, and database terms. It now briefly explains the task app, the
+optional AI helper, the public documentation site, the checks completed, and
+the work not yet tested. Draft build and strict lint passed. Wide and 390 px
+browser review found the cards readable with no horizontal overflow. The
+commit containing this entry identifies the landing.
+
 ## 2026-12-17 — Add a project progress overview
 
 Added a supervisor-friendly page and its canonical summary record, covering
