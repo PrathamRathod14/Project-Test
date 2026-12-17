@@ -2,6 +2,17 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-17 — Verify the public documentation site
+
+The Pages workflow for `e1373e6` passed its documentation check and deployment.
+The homepage and Daymark page returned HTTP 200 at
+`https://prathamrathod14.github.io/Project-Test/` and
+`https://prathamrathod14.github.io/Project-Test/task-manager.html`. The kit's
+`check --commit HEAD` mode could not run on Windows because it imports Unix-only
+`fcntl`; the full check passed against the clean committed checkout instead.
+No application code was deployed. The commit containing this entry identifies
+the landing.
+
 ## 2026-12-17 — Publish the documentation site
 
 Configured the documentation bundle for GitHub Pages and added a `main`-branch
