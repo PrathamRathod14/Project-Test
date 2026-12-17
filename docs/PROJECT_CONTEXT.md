@@ -17,6 +17,8 @@ Follow the [task routes](../AGENTS.md#read-before-the-relevant-action) before th
 - `backend/`: FastAPI service, Alembic migrations and API integration tests.
 - [Windows development](development/windows.md): setup, launch and application checks.
 - [Daymark guide](topics/task-manager/index.md): human-facing walkthrough that evolves with the application.
+- [Project progress page](topics/project-progress/index.md): supervisor-friendly summary of delivered work and verification limits.
+- [Project progress record](topics/project-progress/project-progress.md): canonical summary and links to detailed evidence.
 - `docs/site/site.toml`: site identity, source repository/ref and navigation.
 - `docs/topics/home/index.md`: rendered landing page and automatic site map.
 - `docs/topics/guide/guide.md`: canonical starter architecture and adoption checklist.

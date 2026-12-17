@@ -25,7 +25,7 @@ tooling_roots = []
 # formula_check_required = true
 
 [publication]
-pages = ["index.html", "guide.html", "task-manager.html"]
+pages = ["index.html", "guide.html", "task-manager.html", "project-progress.html"]
 
 [[nav]]
 label = "Home"
@@ -40,3 +40,8 @@ group = "guide"
 label = "Daymark"
 file = "task-manager.html"
 group = "task-manager"
+
+[[nav]]
+label = "Project progress"
+file = "project-progress.html"
+group = "project-progress"

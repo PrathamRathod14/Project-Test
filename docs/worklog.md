@@ -2,6 +2,16 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-17 — Add a project progress overview
+
+Added a supervisor-friendly page and its canonical summary record, covering
+Daymark task management, optional Gemini suggestions, the documentation kit,
+verification evidence, and explicit limits. Registered the page in site
+navigation and the public bundle, and linked it from the documentation index
+and project context. Draft build and strict lint passed; visual review at wide
+and 390 px widths found the diagrams readable and no horizontal overflow.
+The commit containing this entry identifies the landing.
+
 ## 2026-12-17 — Verify the public documentation site
 
 The Pages workflow for `e1373e6` passed its documentation check and deployment.
