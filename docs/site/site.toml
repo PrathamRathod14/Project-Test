@@ -24,6 +24,9 @@ tooling_roots = []
 # this setting lint fails without Node, so a hosted check cannot skip it.
 # formula_check_required = true
 
+[publication]
+pages = ["index.html", "guide.html", "task-manager.html"]
+
 [[nav]]
 label = "Home"
 file = "index.html"

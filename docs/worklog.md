@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-17 — Publish the documentation site
+
+Configured the documentation bundle for GitHub Pages and added a `main`-branch
+workflow that runs the documentation check before deployment. The published
+site contains the existing home, guide and Daymark navigation plus generated
+reference pages; the Daymark application itself remains local. The bundle is
+produced from tracked sources, while `.build/` remains ignored. The commit
+containing this entry identifies the landing.
+
 ## 2026-12-07 — Qualification reproduction and handoff
 
 Reproduced the mocked suggestion qualification at `2f01e55` with the

@@ -1,9 +1,10 @@
 # Project context
 
 Daymark is a local, single-user task manager and a practical evaluation of the
-version-pinned documentation kit. It has no performance results or deployment
-target. The [task manager record](topics/task-manager/task-manager.md) separates
-approved scope, implementation and verified behavior.
+version-pinned documentation kit. The application has no performance results
+or public deployment target. Its documentation site is published through
+GitHub Pages. The [task manager record](topics/task-manager/task-manager.md)
+separates approved scope, implementation and verified behavior.
 
 ## Read first
 
@@ -62,12 +63,20 @@ focus, reduced motion, no-JavaScript fallback and print. Consult the kit
 README for shared-engine development checks; Node.js is needed only for
 applicable JavaScript checks, not ordinary content builds.
 
+## Public documentation site
+
+The site is published at
+`https://prathamrathod14.github.io/Project-Test/`. The
+GitHub Actions workflow checks and publishes it on pushes to `main`; the
+generated output under `.build/` remains ignored. This publishes documentation,
+not the Daymark application.
+
 ## Project choices still required
 
 The source links use the repository's configured origin and `main` ref;
-locally committed changes do not appear in those links until pushed. No hosting target,
-release tag or published URL has been selected. The AI provider decision
-is recorded in [Daymark](topics/task-manager/task-manager.md#milestone-3-provider-decision).
+locally committed changes do not appear in those links until pushed. No release
+tag has been selected. The AI provider decision is recorded in
+[Daymark](topics/task-manager/task-manager.md#milestone-3-provider-decision).
 
 ## Documentation index
 
