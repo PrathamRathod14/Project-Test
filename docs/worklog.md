@@ -2,6 +2,15 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-18 — Refocus progress on the Documentation Kit evaluation
+
+Reframed the progress page and its record around the main project work:
+learning the pinned Documentation Kit through a consumer project. The
+summary now covers authored pages and reader features, validation and
+cross-platform findings, and the published documentation site. Daymark is
+described as the example used to exercise the kit, not as the primary result.
+The commit containing this entry identifies the landing.
+
 ## 2026-12-17 — Simplify the progress page
 
 Rewrote the supervisor-facing page in plain first-person language and removed

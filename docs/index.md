@@ -7,7 +7,7 @@ each action.
 ## Current documentation
 
 - [Daymark task manager](topics/task-manager/task-manager.md): scope, decisions, implementation status and checks.
-- [Project progress](topics/project-progress/index.md): supervisor-friendly overview of delivered work and remaining limits.
+- [Documentation Kit work](topics/project-progress/index.md): overview of using, checking, and publishing with the kit.
 - [Project progress record](topics/project-progress/project-progress.md): canonical summary and routes to detailed evidence.
 - [Windows development](development/windows.md): install, migrate, run and verify the app.
 

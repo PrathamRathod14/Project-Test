@@ -1,56 +1,51 @@
 # Project progress
 
-## Purpose and current state
+## Main goal
 
-Daymark combines a local, single-user task manager with an evaluation of the
-version-pinned documentation kit. The application and its verified scope are
-owned by the [Daymark task manager record](../task-manager/task-manager.md).
-This summary links to that record and the project's verification history.
+The main work was to learn and evaluate the version-pinned Documentation Kit
+by using it in a real project. Daymark was the sample project used to try the
+kit; its task-management features are not the main result of this evaluation.
+The [Daymark record](../task-manager/task-manager.md) holds the app's separate
+scope and implementation details.
 
-The documentation site is public on GitHub Pages. The Daymark application
-itself remains local and is not deployed.
+## Using the kit
 
-## Delivered application work
+The project pins the Documentation Kit as a Git submodule, so the docs builder,
+shared page design, and rules use a known version. Project-owned Markdown
+remains the editable source. The kit builds those files into a navigable HTML
+site; generated output stays out of Git.
 
-The task manager supports creating, viewing, editing, completing, reopening,
-and deleting tasks. Tasks can be organized into categories and filtered by
-status, priority, and category together. Removing a category keeps its tasks
-and marks them Uncategorized.
+The project configuration sets the site title, source repository, page
+navigation, and which rendered pages are published. I used the shared reader
+and page components to build a project guide and a Daymark walkthrough, with
+four interactive architecture diagrams, panel comparisons, and three slide
+faces. The diagrams compare the task flow, local and optional AI paths, and
+how a suggestion preview is separate from saving it.
 
-The frontend is built with React and TypeScript. A FastAPI backend validates
-requests and reads or writes task data in a local SQLite database. Alembic
-migrations create and evolve the database schema.
+## Checks and lessons
 
-## Optional AI suggestions
+I ran documentation builds, freshness checks, strict lint, and reader
+content-preservation checks. Browser review covered wide and phone-sized
+layouts, paired reading, keyboard focus, reduced motion, printing, and reading
+with JavaScript disabled. These checks are recorded in the
+[kit evaluation](../task-manager/task-manager.md#documentation-kit-evaluation).
 
-When configured with a Gemini key, Daymark can suggest a task title,
-description, priority, and next-step checklist. The person reviews a preview
-before deciding to discard it or explicitly apply it. The core task manager
-works without an AI key.
+On Windows, setting `PYTHONUTF8=1` fixed a documentation-build text-encoding
+problem. New, uncommitted documentation needs a draft build to be included;
+only committed sources qualify for the full publication checks.
 
-AI suggestion checks use a mock provider. No authenticated live Gemini request
-or model-quality evaluation has been run.
+The kit's shared regression suite did not run successfully in native Windows
+because a test uses a POSIX-only function. Running the suite in WSL passed 635
+of 636 tests; the remaining test was skipped because the run user was root.
+The consumer site's own build and lint checks worked on Windows.
 
-## Documentation kit and public site
+## Result and limits
 
-The project uses the pinned documentation kit for its written records, rendered
-pages, shared reader, and site checks. Project-owned pages explain Daymark and
-the system architecture with interactive diagrams.
+The project now has a public documentation site, published by GitHub Pages
+after its documentation checks pass. This shows the kit working from project
+Markdown through build, validation, and publication. The Daymark application
+remains local and was used as an example project, not deployed.
 
-GitHub Pages publishes the documentation bundle after the `main`-branch
-workflow passes its documentation check. The site's
-[Home source](../home/index.md) defines the landing page and navigation.
-
-## Verification and remaining work
-
-Recorded checks include backend integration tests, the frontend production
-build, and local browser workflows for persistence, categories, combined
-filters, and the optional suggestion preview/apply flow. Documentation builds,
-strict lint, publication checks, and the Pages deployment workflow have also
-passed. The detailed [verification record](../task-manager/task-manager.md#verification)
-states the scope and environment for each milestone.
-
-Live Gemini connectivity and application performance have not been measured.
-The remaining work is an optional live Gemini smoke check and a separately
-approved fresh-setup and full-workflow review; see
+The work did not measure application performance or verify a live Gemini
+connection. Fresh setup and full-workflow review remain listed in the
 [next milestones](../task-manager/task-manager.md#next-milestones).

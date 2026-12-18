@@ -1,61 +1,64 @@
 +++
-title = "What I have done so far"
+title = "My Documentation Kit work"
 toc = []
 components = ["nav", "filelinks"]
 page_css = ["build-sheet.css"]
 +++
 
-## I built a task manager
+## My main work was testing the Documentation Kit
 
-<p class="bs-lead">Daymark helps me keep track of personal tasks on my computer.</p>
+<p class="bs-lead">I used Daymark as a sample project to learn how the kit turns project documents into a checked, published website.</p>
 
-<div class="bs-checks r22">
-  <div class="bs-check"><span class="bs-badge bs-ok">Tasks</span><h3>Add and update</h3><p>Create, edit, finish, reopen, or delete a task.</p></div>
-  <div class="bs-check"><span class="bs-badge bs-ok">Groups</span><h3>Stay organized</h3><p>Put tasks into categories, or leave them uncategorized.</p></div>
-  <div class="bs-check"><span class="bs-badge bs-ok">Find</span><h3>Filter the list</h3><p>Show tasks by category, priority, and whether they are done.</p></div>
-  <div class="bs-check"><span class="bs-badge bs-ok">Saved</span><h3>Keep my work</h3><p>Tasks stay saved when I close and reopen the app.</p></div>
+<div class="bs-flow" role="img" aria-label="I write project documentation in Markdown. The pinned kit builds and checks it, then GitHub Pages publishes the HTML site.">
+  <div class="bs-node bs-teal"><b>My documents</b><small>Markdown files</small></div>
+  <div class="bs-arrow"><span>Build</span></div>
+  <div class="bs-node bs-violet"><b>Documentation Kit</b><small>Shared builder and checks</small></div>
+  <div class="bs-arrow"><span>Publish</span></div>
+  <div class="bs-node bs-orange"><b>Website</b><small>HTML on GitHub Pages</small></div>
 </div>
 
-Read the [Daymark guide](task-manager.html) for a walkthrough. The app runs
-locally; it is not available as a public web app.
+I pinned the kit in the project so its tools and page design use a known
+version. I wrote project documents in Markdown, configured the site pages and
+navigation, and used the kit to build the public HTML site. The HTML is
+generated from the Markdown rather than edited by hand.
 
-## I added an optional AI helper
+## I tried the kit's page and reader features
 
-<p class="bs-lead">AI can suggest changes, but I choose what to keep.</p>
+<p class="bs-lead">I used shared components to make the project easier to read and explore.</p>
 
-<div class="bs-flow" role="img" aria-label="Ask for a suggestion, review it, then apply it or discard it.">
-  <div class="bs-node bs-teal"><b>Ask</b><small>Request a suggestion</small></div>
-  <div class="bs-arrow"><span>Preview</span></div>
-  <div class="bs-node bs-violet"><b>Review</b><small>Check the suggested changes</small></div>
-  <div class="bs-arrow"><span>Choose</span></div>
-  <div class="bs-node bs-orange"><b>Apply or discard</b><small>I decide what happens</small></div>
-</div>
+I made a project guide and a Daymark walkthrough. I used the kit's chapter
+reader, four interactive diagrams, controls for comparing different views, and
+three slide summaries. The diagrams show how the app saves work and how its
+optional AI helper works. The Daymark app gave me real examples to explain,
+but building its features was not the main goal of my work.
 
-The helper can suggest a clearer title, description, priority, and next steps.
-Nothing changes unless I choose **Apply**. The app still works if I do not set
-up AI. I tested this feature with simulated AI replies, not a live AI service.
+## I checked the pages and learned how the kit behaves
 
-## I made a website to explain the project
+<p class="bs-lead">I checked both the generated pages and how readers use them.</p>
 
-<p class="bs-lead">The website explains what Daymark does and how I built it.</p>
+- I ran the site build, checked that generated pages were up to date, and ran
+  strict document and link checks.
+- I checked that enabling the reader did not change the page's text or links.
+- I reviewed desktop and phone layouts, two-page reading, keyboard focus,
+  reduced motion, printing, and pages with JavaScript disabled.
+- On Windows, I set `PYTHONUTF8=1` to avoid a text-encoding problem. New
+  uncommitted pages need a draft build; the full publish check uses committed
+  documents.
+- One shared kit test uses a Linux-only function, so it could not run on
+  Windows. In WSL, 635 of 636 kit tests passed; one was skipped because the
+  test environment ran as root. The project's own docs build and checks passed
+  on Windows.
 
-I wrote a guide, added diagrams, and made this progress page. The site is public
-and updates when new changes pass the website checks.
+The [kit evaluation record](docs.topics.task-manager.task-manager.md.html#documentation-kit-evaluation)
+has the detailed test results and limitations.
 
-Open the [website home](index.html) to see the other pages. This website is
-public; the Daymark app itself is not.
+## The result is a working public documentation site
 
-## I tested the main features
+<p class="bs-lead">The project now publishes its checked documentation as a website.</p>
 
-<p class="bs-lead">The checks covered task work, saved data, the AI preview, and the website.</p>
+GitHub Pages publishes the site after the documentation checks pass. The
+[website home](index.html) links to the project guide and Daymark walkthrough.
+The Daymark app itself is still local and is not published.
 
-- I tested adding, changing, finishing, and deleting tasks, along with
-  categories and filters.
-- I checked that tasks are still there after reopening the app.
-- I checked that AI suggestions can be reviewed, applied, or discarded using
-  simulated replies.
-- I checked that the website works on a computer and a phone-sized screen.
-
-I have not tested a live AI connection or measured how fast the app is. The
-remaining work is to test the live AI option and try setting up the app from
-the beginning.
+I did not measure app performance or test a live AI connection. A fresh setup
+and complete workflow review are still remaining work.

@@ -42,6 +42,6 @@ file = "task-manager.html"
 group = "task-manager"
 
 [[nav]]
-label = "My work so far"
+label = "Documentation Kit work"
 file = "project-progress.html"
 group = "project-progress"
